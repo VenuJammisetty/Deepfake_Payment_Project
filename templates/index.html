@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI | {{ role|capitalize }} Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=15">
+</head>
+<body data-role="{{ role }}">
+    <svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="ico-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="ico-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="ico-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+        <symbol id="ico-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="ico-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+        <symbol id="ico-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+        <symbol id="ico-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+        <symbol id="ico-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+        <symbol id="ico-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+        <symbol id="ico-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+        <symbol id="ico-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+        <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+        <symbol id="ico-wallet" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 14h.01"/><path d="M2 10h20"/></symbol>
+        <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+        <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        <symbol id="ico-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+    </svg>
+
+    <div class="app-layout">
+        <aside class="sidebar" id="mainSidebar">
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="sidebar-scroll">
+                <div class="sidebar-brand">
+                    <div class="brand-icon">FS</div>
+                    <div class="brand-text">
+                        <div class="brand-title">FraudShield AI</div>
+                        <div class="brand-sub">{{ role|capitalize }} Portal</div>
+                    </div>
+                </div>
+
+                <div class="nav-section-lbl">MAIN MENU</div>
+                <div class="nav-menu">
+                    {% if role == 'admin' %}
+                    <button class="nav-item active" id="nav-home" onclick="showTab('home', 'Admin / Dashboard', 'Dashboard', '', this)">
+                        <svg class="ico"><use href="#ico-home"/></svg>
+                        <span class="nav-text">Dashboard</span>
+                    </button>
+                    <button class="nav-item" id="nav-users" onclick="showTab('users', 'Admin / Users', 'Users', '', this)">
+                        <svg class="ico"><use href="#ico-users"/></svg>
+                        <span class="nav-text">Users</span>
+                        <span class="nav-count-pill" id="sideUsersPill">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-batch" onclick="openFilteredAudit('ALL', this)">
+                        <svg class="ico"><use href="#ico-file"/></svg>
+                        <span class="nav-text">Transactions</span>
+                        <span class="nav-count-pill" id="sideTotalPill">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-copilot" onclick="showTab('copilot', 'Admin / Assistant', 'Assistant', '', this)">
+                        <svg class="ico"><use href="#ico-sparkles"/></svg>
+                        <span class="nav-text">Assistant</span>
+                    </button>
+                    <button class="nav-item" id="nav-config" onclick="showTab('config', 'System / Settings', 'Settings', '', this)">
+                        <svg class="ico"><use href="#ico-settings"/></svg>
+                        <span class="nav-text">Settings</span>
+                    </button>
+                    {% else %}
+                    <button class="nav-item active" id="nav-home" onclick="showTab('home', 'Portal / Dashboard', 'Dashboard', '', this)">
+                        <svg class="ico"><use href="#ico-home"/></svg>
+                        <span class="nav-text">Dashboard</span>
+                    </button>
+                    <button class="nav-item" id="nav-portal" onclick="showTab('portal', 'Portal / Payments', 'Payments', '', this)">
+                        <svg class="ico"><use href="#ico-card"/></svg>
+                        <span class="nav-text">Payments</span>
+                    </button>
+                    <button class="nav-item" id="nav-xai" onclick="showTab('xai', 'Audit / Inspection', 'Inspection', '', this)">
+                        <svg class="ico"><use href="#ico-scan"/></svg>
+                        <span class="nav-text">Inspection</span>
+                    </button>
+                    <button class="nav-item" id="nav-batch" onclick="openFilteredAudit('ALL', this)">
+                        <svg class="ico"><use href="#ico-file"/></svg>
+                        <span class="nav-text">Transactions</span>
+                        <span class="nav-count-pill" id="sideTotalPill">0</span>
+                    </button>
+                    <button class="nav-item" id="nav-insights" onclick="showTab('insights', 'Portal / My Insights', 'My Insights', '', this)">
+                        <svg class="ico"><use href="#ico-chart"/></svg>
+                        <span class="nav-text">My Insights</span>
+                    </button>
+                    <button class="nav-item" id="nav-copilot" onclick="showTab('copilot', 'Portal / Assistant', 'Assistant', '', this)">
+                        <svg class="ico"><use href="#ico-sparkles"/></svg>
+                        <span class="nav-text">Assistant</span>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="admin-card">
+                    <div class="user-avatar-box">{{ username[0]|upper }}</div>
+                    <div class="admin-meta">
+                        <div class="admin-name">{{ username }}</div>
+                        <div class="admin-status">{{ role|capitalize }}</div>
+                    </div>
+                </div>
+                <a href="/logout" class="logout-link">
+                    <svg class="ico ico-sm"><use href="#ico-logout"/></svg>
+                    <span class="logout-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb" id="breadcrumbText">{{ 'Admin / Dashboard' if role == 'admin' else 'Portal / Dashboard' }}</div>
+                    <h1 class="page-heading" id="pageHeading">Dashboard</h1>
+                    <p class="page-subtitle hidden" id="pageSubtitle"></p>
+                </div>
+                <div class="topbar-right">
+                    <span class="clock-pill" id="liveClock">--:--:--</span>
+                    <div class="notif-wrap">
+                        <button type="button" class="notif-btn" id="notifBellBtn" onclick="toggleNotifDropdown()">
+                            <svg class="ico ico-sm"><use href="#ico-bell"/></svg>
+                            <span>Alerts</span>
+                            <span class="notif-badge hidden" id="notifBadge">0</span>
+                        </button>
+                        <div id="notifDropdown" class="notif-dropdown hidden">
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px solid #E2E8F0;">
+                                <b style="font-size:13px;">Alerts</b>
+                                <button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px;" onclick="loadAlerts()">Refresh</button>
+                            </div>
+                            <div id="notifList"></div>
+                        </div>
+                    </div>
+                    <div class="session-card-pill">
+                        <span class="session-dot"></span>
+                        <div>
+                            <div class="session-user">{{ username }}</div>
+                            <div class="session-sub">Active session</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- ================= DASHBOARD TAB ================= -->
+                <div id="tab-home">
+                    {% if role == 'admin' %}
+                    <div class="grid-4">
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-blue"><svg class="ico"><use href="#ico-users"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Registered Users</div>
+                                <div class="kpi-val" id="admTotalUsersKpi">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-amber"><svg class="ico"><use href="#ico-clock"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">All Transfers</div>
+                                <div class="kpi-val" id="homeTotalTxns">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-check"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Success</div>
+                                <div class="kpi-val" id="homeApproved">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-red"><svg class="ico"><use href="#ico-x"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Failed / Blocked</div>
+                                <div class="kpi-val" id="homeBlocked">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Platform Overview</span>
+                                <span class="badge-neutral" id="admProtectedBadge">₹0 Protected</span>
+                            </div>
+                            <div class="chart-box"><canvas id="portalPieChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <span>User Volume (Success vs Failed)</span>
+                                <button type="button" class="btn-outline" style="padding:5px 11px; font-size:12px;" onclick="showTab('users', 'Admin / Users', 'Users', '', document.getElementById('nav-users'))">Manage Users →</button>
+                            </div>
+                            <div class="chart-box"><canvas id="admHomeUserChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:18px;">
+                        <div class="card-title">
+                            <span>Recent Platform Transactions</span>
+                            <button type="button" class="btn-outline" onclick="openFilteredAudit('ALL', document.getElementById('nav-batch'))">View All →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn ID</th>
+                                        <th>User & Recipient</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                        <th>Risk</th>
+                                        <th>Time</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admRecentBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span>New & Registered Users</span>
+                            <button type="button" class="btn-outline" onclick="showTab('users', 'Admin / Users', 'Users', '', document.getElementById('nav-users'))">All Users →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Joined</th>
+                                        <th>Bank & KYC</th>
+                                        <th>Success / Failed</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admHomeUsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="grid-4">
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-orange"><svg class="ico"><use href="#ico-wallet"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Balance</div>
+                                <div class="kpi-val" id="homeBalance">₹0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-amber"><svg class="ico"><use href="#ico-clock"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Transfers</div>
+                                <div class="kpi-val" id="homeTotalTxns">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-check"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Approved</div>
+                                <div class="kpi-val" id="homeApproved">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-red"><svg class="ico"><use href="#ico-x"/></svg></div>
+                            <div class="kpi-meta">
+                                <div class="kpi-label">Blocked / Held</div>
+                                <div class="kpi-val" id="homeBlocked">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Account Overview</span>
+                                <button type="button" class="btn-outline" style="padding:5px 11px; font-size:12px;" onclick="showTab('portal', 'Portal / Payments', 'Payments', '', document.getElementById('nav-portal'))">+ New Payment</button>
+                            </div>
+                            <div class="chart-box"><canvas id="portalPieChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Activity Trend</span>
+                            </div>
+                            <div class="chart-box"><canvas id="portalTrendChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="portalRecentCard" style="margin-bottom:18px;">
+                        <div class="card-title">
+                            <span>Recent Transactions</span>
+                            <button type="button" class="btn-outline" onclick="openFilteredAudit('ALL', document.getElementById('nav-batch'))">View All →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn ID</th>
+                                        <th>Recipient</th>
+                                        <th>Status</th>
+                                        <th>Mode</th>
+                                        <th>Amount</th>
+                                        <th>Score</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="portalRecentBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Spending Limit & PIN</span>
+                                <span class="badge-success"><span class="status-dot"></span> Active</span>
+                            </div>
+                            <div style="font-size:12.5px; font-weight:600; color:#334155;" id="dailySpentLabel">Used Today: ₹0 / ₹0</div>
+                            <div class="limit-track"><div class="limit-fill" id="dailyLimitBar"></div></div>
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <input type="number" id="cfgDailyLimit" min="5000" max="500000" placeholder="Enter daily limit">
+                                <button type="button" class="btn-blue" style="width:110px; margin-top:0;" onclick="updateDailyLimit()">Update</button>
+                            </div>
+                            <div id="dailyLimitMsg" class="live-hint"></div>
+
+                            <div style="border-top:1px solid #F1F5F9; margin-top:12px; padding-top:12px;">
+                                <b style="font-size:12.5px;">Change PIN</b>
+                                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:6px;">
+                                    <input type="password" id="curPinInput" maxlength="4" placeholder="Old PIN">
+                                    <input type="password" id="newPinInput" maxlength="4" placeholder="New PIN">
+                                    <input type="password" id="confPinInput" maxlength="4" placeholder="Confirm">
+                                </div>
+                                <button type="button" class="btn-outline" style="width:100%; margin-top:8px;" onclick="changeUserPin()">Save PIN</button>
+                                <div id="changePinMsg" class="live-hint"></div>
+                            </div>
+
+                            <button type="button" class="btn-panic" id="panicFreezeBtn" onclick="triggerPanicFreeze()">Freeze Account</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Receive QR & Contacts</span>
+                            </div>
+                            <div style="text-align:center; background:#F8FAFC; border:1px solid #F1F5F9; border-radius:10px; padding:12px; margin-bottom:12px;">
+                                <div class="qr-box"><div id="myQrBox"></div></div>
+                                <div style="font-size:12.5px; font-weight:700;" id="myQrUpiLabel">{{ username }}@fraudshield</div>
+                            </div>
+
+                            <b style="font-size:12.5px;">Saved Contacts</b>
+                            <div style="display:grid; grid-template-columns:1fr 1.3fr auto; gap:8px; margin-top:6px;">
+                                <input type="text" id="newBenLabel" placeholder="Name">
+                                <input type="text" id="newBenUpi" placeholder="UPI ID">
+                                <button type="button" class="btn-blue" style="width:auto; margin-top:0; padding:7px 14px;" onclick="addBeneficiary()">Add</button>
+                            </div>
+                            <div id="benMsg" class="live-hint"></div>
+                            <div id="benManageList" style="margin-top:6px; max-height:115px; overflow-y:auto;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- ================= ADMIN USERS TAB ================= -->
+                {% if role == 'admin' %}
+                <div id="tab-users" class="hidden">
+                    <div class="grid-4">
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-blue"><svg class="ico"><use href="#ico-users"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Total Users</div><div class="kpi-val" id="usrKpiTotal">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-amber"><svg class="ico"><use href="#ico-clock"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">New Today</div><div class="kpi-val" id="usrKpiNew">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-check"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Active</div><div class="kpi-val" id="usrKpiActive">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-red"><svg class="ico"><use href="#ico-x"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Suspended</div><div class="kpi-val" id="usrKpiSuspended">0</div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-toolbar">
+                            <div class="filter-pills">
+                                <button type="button" class="filter-pill usr-pill active" data-ufilter="ALL" onclick="setUserFilter('ALL', this)">All <span class="pill-cnt" id="usrCntAll">0</span></button>
+                                <button type="button" class="filter-pill usr-pill" data-ufilter="NEW" onclick="setUserFilter('NEW', this)">New Today <span class="pill-cnt" id="usrCntNew">0</span></button>
+                                <button type="button" class="filter-pill usr-pill" data-ufilter="ACTIVE" onclick="setUserFilter('ACTIVE', this)">Active <span class="pill-cnt" id="usrCntActive">0</span></button>
+                                <button type="button" class="filter-pill usr-pill" data-ufilter="SUSPENDED" onclick="setUserFilter('SUSPENDED', this)">Suspended <span class="pill-cnt" id="usrCntSusp">0</span></button>
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <div class="search-box-wrap">
+                                    <svg class="ico ico-sm"><use href="#ico-search"/></svg>
+                                    <input type="text" id="userSearchInput" placeholder="Search user, email, phone..." oninput="filterUsersTable()">
+                                </div>
+                                <button type="button" class="btn-outline" onclick="loadDashboard()">Refresh</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Contact</th>
+                                        <th>Bank & KYC</th>
+                                        <th>Balance</th>
+                                        <th>Success / Failed</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- ================= USER-ONLY PAGES ================= -->
+                {% if role != 'admin' %}
+                <div id="tab-portal" class="hidden">
+                    <div id="bankLinkSection" class="hidden">
+                        <div class="card" style="max-width:560px; margin:0 auto;">
+                            <div class="card-title">
+                                <span>Link Bank Account</span>
+                            </div>
+                            <div id="bankLinkErr" class="alert-box-danger hidden" style="margin-bottom:10px;"></div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div>
+                                    <label>Bank</label>
+                                    <select id="linkBankName">
+                                        <option value="">Select Bank</option>
+                                        <option value="HDFC Bank">HDFC Bank</option>
+                                        <option value="State Bank of India">State Bank of India</option>
+                                        <option value="ICICI Bank">ICICI Bank</option>
+                                        <option value="Axis Bank">Axis Bank</option>
+                                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                                        <option value="Union Bank of India">Union Bank of India</option>
+                                    </select>
+                                </div>
+                                <div><label>Holder Name</label><input type="text" id="linkHolderName" placeholder="Full Name"></div>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                                <div><label>Account Number</label><input type="text" id="linkAccNo" maxlength="18" placeholder="Account number"></div>
+                                <div><label>Confirm Account No</label><input type="password" id="linkConfirmAccNo" maxlength="18" placeholder="Re-enter account no"></div>
+                            </div>
+                            <label>IFSC Code</label>
+                            <input type="text" id="linkIfscCode" maxlength="11" placeholder="IFSC Code" style="text-transform:uppercase;">
+                            <button class="btn-blue" id="sendBankOtpBtn" onclick="sendBankOtp()">Send OTP</button>
+                            <div id="bankOtpPanel" class="otp-panel hidden" style="margin-top:14px;">
+                                <div id="bankOtpToast" class="sms-toast"></div>
+                                <label>OTP</label>
+                                <input type="text" id="bankOtpInput" maxlength="6" placeholder="6-digit OTP">
+                                <button class="btn-orange" onclick="verifyBankOtp()">Verify & Link</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="transferSection" class="hidden">
+                        <div class="grid-2">
+                            <div class="card">
+                                <div class="card-title">
+                                    <span>Payment Details</span>
+                                    <span class="badge-success"><span class="status-dot"></span> Linked</span>
+                                </div>
+
+                                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px; margin-bottom:12px;">
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                                        <div>
+                                            <div style="font-size:11.5px; font-weight:600; color:#64748B;">Balance</div>
+                                            <div style="font-size:24px; font-weight:700; color:#0F172A; margin:2px 0;" id="liveBalanceText">₹0</div>
+                                            <div style="font-size:12.5px; color:#334155;" id="verifiedBankLabel">-</div>
+                                            <div style="font-size:11.5px; color:#64748B;" id="verifiedIfscLabel">-</div>
+                                        </div>
+                                        <div style="display:flex; flex-direction:column; gap:6px;">
+                                            <button type="button" class="btn-green" style="margin-top:0; padding:7px 14px; font-size:12px;" onclick="toggleDepositBox()">+ Add Money</button>
+                                            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="unlinkBank()">Switch Bank</button>
+                                        </div>
+                                    </div>
+                                    <div id="depositBox" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid #E2E8F0;">
+                                        <label style="margin-top:0;">Amount</label>
+                                        <div style="display:flex; gap:8px;">
+                                            <input type="number" id="depositAmt" min="100" max="500000" placeholder="Enter amount">
+                                            <button type="button" class="btn-blue" style="width:110px; margin-top:0;" onclick="depositFunds()">Deposit</button>
+                                        </div>
+                                        <div id="depositMsg" class="hidden" style="margin-top:8px; font-size:12px;"></div>
+                                    </div>
+                                </div>
+
+                                <div id="zeroBalNotice" class="sms-toast hidden">Balance is ₹0.</div>
+
+                                <label>Payment Method</label>
+                                <select id="payMode" onchange="togglePayFields()">
+                                    <option value="">Select method</option>
+                                    <option value="IMPS / UPI Instant Transfer">UPI / IMPS</option>
+                                    <option value="Credit / Debit Card + Biometric">Credit / Debit Card</option>
+                                    <option value="UPI Biometric Face Pay">Biometric Face Pay</option>
+                                </select>
+
+                                <div id="upiSection">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                                        <label style="margin:0;">Recipient UPI ID</label>
+                                        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:11.5px;" onclick="document.getElementById('qrScanFile').click()">Scan QR</button>
+                                        <input type="file" id="qrScanFile" accept="image/*" class="hidden" onchange="scanQrImage(event)">
+                                    </div>
+                                    <div class="ben-chips" id="portalBenChips"></div>
+                                    <input type="text" id="recipient" placeholder="Enter UPI ID" oninput="liveValidateUpi(); schedulePrePaymentRisk();" style="margin-top:4px;">
+                                    <div class="live-hint" id="hintRecipient"></div>
+                                    <div id="qrScanMsg" class="live-hint"></div>
+                                </div>
+
+                                <div id="cardSection" class="hidden">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                                        <label style="margin:0;">Card Number</label>
+                                        <span id="cardBrandBadge" class="badge-neutral">Card</span>
+                                    </div>
+                                    <input type="text" id="cardNumber" maxlength="19" placeholder="16-digit card number" oninput="formatCard(this)" style="margin-top:5px;">
+                                    <div class="live-hint" id="hintCard"></div>
+                                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                        <div><label>Expiry</label><input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY"></div>
+                                        <div><label>CVV</label><input type="password" id="cardCvv" maxlength="3" placeholder="CVV"></div>
+                                    </div>
+                                    <label>Payee Name</label>
+                                    <input type="text" id="cardHolder" placeholder="Enter payee name" oninput="schedulePrePaymentRisk()">
+                                </div>
+
+                                <label>Amount (INR)</label>
+                                <input type="number" id="amount" class="amount-input" min="10" placeholder="Enter amount" oninput="liveUpdateAmountAndRisk(); schedulePrePaymentRisk();">
+                                <div class="live-hint" id="hintAmount"></div>
+
+                                <label>Region</label>
+                                <select id="region" onchange="liveUpdateAmountAndRisk(); schedulePrePaymentRisk();">
+                                    <option value="">Select region</option>
+                                    <option value="India">India</option>
+                                    <option value="U.S.">U.S.</option>
+                                    <option value="China">China</option>
+                                    <option value="E.U.">E.U.</option>
+                                    <option value="Japan">Japan</option>
+                                    <option value="Others">Others</option>
+                                </select>
+
+                                <div class="ai-predict-box hidden" id="liveRiskBox">
+                                    <div class="ai-predict-head">
+                                        <span id="aiPredictLabel">AI Pre-Check: 0%</span>
+                                        <span id="aiPredictBadge" class="badge-success">LOW</span>
+                                    </div>
+                                    <div class="ai-predict-track"><div class="ai-predict-fill" id="aiPredictFill"></div></div>
+                                    <div class="ai-predict-reasons" id="aiPredictReasons"></div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-title">
+                                    <span>Verification</span>
+                                    <span id="verifyStatusPill" class="badge-neutral">Pending</span>
+                                </div>
+
+                                <div class="sub-tabs">
+                                    <button class="sub-tab active" id="btnUploadMode" onclick="setCaptureMode('upload')">Upload Face</button>
+                                    <button class="sub-tab" id="btnCamMode" onclick="setCaptureMode('webcam')">Camera</button>
+                                </div>
+
+                                <div id="uploadBox">
+                                    <div class="upload-zone" onclick="document.getElementById('faceFile').click()">
+                                        <div style="font-weight:600; color:#0F172A; font-size:13px;">Select Face Photo</div>
+                                        <input type="file" id="faceFile" accept="image/*" class="hidden" onchange="previewUploadedFile(event)">
+                                    </div>
+                                </div>
+
+                                <div id="webcamBox" class="hidden" style="text-align:center;">
+                                    <div class="liveness-challenge-pill">
+                                        <span id="livenessChallengeText">Challenge: Blink both eyes during capture</span>
+                                        <button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px;" onclick="randomizeLivenessChallenge()">New</button>
+                                    </div>
+                                    <video id="webcamVideo" autoplay playsinline style="width:100%; max-height:175px; border-radius:9px; background:#0F172A;"></video>
+                                    <canvas id="webcamCanvas" class="hidden"></canvas>
+                                    <div id="livenessStatusBadge" class="live-hint hint-info"></div>
+                                    <div style="display:flex; gap:8px; margin-top:6px;">
+                                        <button type="button" class="btn-outline" style="flex:1;" onclick="startCamera()">Start Camera</button>
+                                        <button type="button" class="btn-blue" id="btnCaptureLive" style="flex:1; margin-top:0;" onclick="captureLiveLiveness()">Capture</button>
+                                    </div>
+                                </div>
+
+                                <div id="previewContainer" class="hidden" style="text-align:center; margin-top:12px;">
+                                    <div class="scan-wrap">
+                                        <img id="facePreview" class="preview-img">
+                                        <div id="scanLaserBar" class="scan-line hidden"></div>
+                                    </div>
+                                </div>
+
+                                <div class="pin-box-wrap">
+                                    <label>
+                                        <span>Security PIN</span>
+                                        <span id="demoPinHint" style="display:none;"></span>
+                                    </label>
+                                    <input type="password" id="payTxPin" class="pin-input" maxlength="4" placeholder="••••">
+                                </div>
+
+                                <button class="btn-blue" onclick="verifyPayment()">Pay Now</button>
+
+                                <div id="validationErrBox" class="alert-box-danger hidden" style="margin-top:12px;"></div>
+                                <div id="loadingBox" class="hidden" style="text-align:center; margin-top:12px; color:#0F172A; font-size:12.5px;"><span class="spinner"></span> <b>Processing...</b></div>
+
+                                <div id="otpPanel" class="otp-panel hidden" style="margin-top:14px;">
+                                    <span class="badge-warn"><span class="status-dot"></span> OTP Required</span>
+                                    <div id="payOtpToast" class="sms-toast"></div>
+                                    <div class="otp-inputs">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 0)">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 1)">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 2)">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 3)">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 4)">
+                                        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 5)">
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:#9A3412; margin-bottom:6px;">
+                                        <span id="otpTimerText">0:59</span>
+                                        <button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px;" onclick="resendPayOtp()">Resend</button>
+                                    </div>
+                                    <button class="btn-orange" onclick="confirmOtp()">Verify OTP</button>
+                                </div>
+
+                                <div id="portalResultBox" class="hidden" style="margin-top:14px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-xai" class="hidden">
+                    <div id="xaiEmpty" class="card" style="text-align:center; padding:32px;">
+                        <h3 style="font-size:15px;">No Verification Data</h3>
+                        <button type="button" class="btn-blue" style="width:auto; margin-top:12px; padding:8px 16px;" onclick="showTab('portal', 'Portal / Payments', 'Payments', '', document.getElementById('nav-portal'))">Go to Payments</button>
+                    </div>
+                    <div id="xaiContent" class="hidden">
+                        <div class="grid-4">
+                            <div class="kpi-stat-card">
+                                <div class="kpi-icon-box kpi-icon-blue"><svg class="ico"><use href="#ico-shield"/></svg></div>
+                                <div class="kpi-meta"><div class="kpi-label">Verdict</div><div class="kpi-val" id="xaiPred">-</div></div>
+                            </div>
+                            <div class="kpi-stat-card">
+                                <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-check"/></svg></div>
+                                <div class="kpi-meta"><div class="kpi-label">Authenticity</div><div class="kpi-val" id="xaiAuth">-</div></div>
+                            </div>
+                            <div class="kpi-stat-card">
+                                <div class="kpi-icon-box kpi-icon-red"><svg class="ico"><use href="#ico-x"/></svg></div>
+                                <div class="kpi-meta"><div class="kpi-label">Fake Score</div><div class="kpi-val" id="xaiFraud">-</div></div>
+                            </div>
+                            <div class="kpi-stat-card">
+                                <div class="kpi-icon-box kpi-icon-amber"><svg class="ico"><use href="#ico-clock"/></svg></div>
+                                <div class="kpi-meta"><div class="kpi-label">Risk Score</div><div class="kpi-val" id="xaiRisk">-</div></div>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="card">
+                                <div class="card-title"><span>Face Scan</span></div>
+                                <div id="xaiImgWrap" style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                                    <div style="text-align:center;"><img id="xaiOrigImg" class="preview-img" style="width:185px; height:185px;"><p style="font-size:12px; color:#64748B; margin-top:6px;">Input</p></div>
+                                    <div style="text-align:center;"><img id="xaiHeatmapImg" class="preview-img" style="width:185px; height:185px;"><p style="font-size:12px; color:#64748B; margin-top:6px;">Heatmap</p></div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-title"><span>Details</span><button class="btn-outline" onclick="downloadReceipt()">Receipt</button></div>
+                                <div id="xaiMetaDetails" style="line-height:1.9; font-size:13px; color:#334155;"></div>
+                                <div id="xaiRiskBreakdown" class="risk-tags" style="justify-content:flex-start; margin-top:10px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-insights" class="hidden">
+                    <div class="grid-4">
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-blue"><svg class="ico"><use href="#ico-wallet"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Total Spent</div><div class="kpi-val" id="insTotalSpent">₹0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-amber"><svg class="ico"><use href="#ico-chart"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Avg Transfer</div><div class="kpi-val" id="insAvgTransfer">₹0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-purple"><svg class="ico"><use href="#ico-card"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Highest Paid</div><div class="kpi-val" id="insMaxTransfer">₹0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-shield"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Protected</div><div class="kpi-val" id="insProtected">₹0</div></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title">
+                                <span>AI Spending & Risk Alerts</span>
+                                <button type="button" class="btn-outline" style="padding:4px 10px; font-size:11.5px;" onclick="loadUserInsights()">Refresh</button>
+                            </div>
+                            <div id="insightsAlertsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Spending by Payment Mode</span></div>
+                            <div class="chart-box"><canvas id="insightsModeChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title"><span>Approved vs Blocked Trend</span></div>
+                            <div class="chart-box"><canvas id="insightsTrendChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Spending by Region</span></div>
+                            <div class="chart-box"><canvas id="insightsRegionChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- ================= ASSISTANT TAB ================= -->
+                <div id="tab-copilot" class="hidden">
+                    <div class="grid-2" style="grid-template-columns: 1fr 1.65fr;">
+                        <div class="card">
+                            <div class="card-title"><span>{{ 'Platform Latest Event' if role == 'admin' else 'Latest Transaction' }}</span></div>
+                            <div id="copilotIncidentBadge"><span class="badge-neutral">Idle</span></div>
+                            <div id="copilotIncidentDetails" style="margin-top:12px; font-size:13px; line-height:1.85; color:#334155;">-</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">
+                                <span>{{ 'Admin Monitoring Assistant' if role == 'admin' else 'Voice & AI Assistant' }}</span>
+                                <span class="badge-success" id="copilotProviderBadge">Online</span>
+                            </div>
+                            <div class="chat-window" id="chatMessages"></div>
+                            {% if role == 'admin' %}
+                            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                                <button type="button" class="btn-outline" onclick="sendChat('Who registered today?')">New Users Today</button>
+                                <button type="button" class="btn-outline" onclick="sendChat('Show suspended users')">Suspended Users</button>
+                                <button type="button" class="btn-outline" onclick="sendChat('Success vs failed count')">Success vs Failed</button>
+                                <button type="button" class="btn-outline" onclick="sendChat('Why was latest transaction blocked?')">Latest Failed</button>
+                            </div>
+                            {% endif %}
+                            <div style="display:flex; gap:8px; align-items:center;">
+                                <button type="button" class="mic-btn" id="micBtnMain" onclick="startVoiceInput('chatInput', 'micBtnMain', false)" title="Voice Input">
+                                    <svg class="ico ico-sm"><use href="#ico-mic"/></svg>
+                                </button>
+                                <input type="text" id="chatInput" placeholder="{{ 'Ask about registrations, suspended users, success/failed stats...' if role == 'admin' else 'Ask or say Send 5000 to name@okaxis...' }}" onkeypress="if(event.key==='Enter') sendChat()">
+                                <button class="btn-blue" style="width:90px; margin-top:0;" onclick="sendChat()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TRANSACTIONS & ANALYTICS TAB ================= -->
+                <div id="tab-batch" class="hidden">
+                    <div class="grid-4">
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-orange"><svg class="ico"><use href="#ico-file"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Total Transfers</div><div class="kpi-val" id="kpiTotal">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-green"><svg class="ico"><use href="#ico-check"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Success</div><div class="kpi-val" id="kpiApproved">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-red"><svg class="ico"><use href="#ico-x"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Failed / Held</div><div class="kpi-val" id="kpiBlocked">0</div></div>
+                        </div>
+                        <div class="kpi-stat-card">
+                            <div class="kpi-icon-box kpi-icon-purple"><svg class="ico"><use href="#ico-shield"/></svg></div>
+                            <div class="kpi-meta"><div class="kpi-label">Protected</div><div class="kpi-val" id="kpiSaved">₹0</div></div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:18px;">
+                        <div class="table-toolbar">
+                            <div class="filter-pills">
+                                <button type="button" class="filter-pill active" data-filter="ALL" onclick="setAuditFilter('ALL', this)">All <span class="pill-cnt" id="pillCntAll">0</span></button>
+                                <button type="button" class="filter-pill" data-filter="Approved" onclick="setAuditFilter('Approved', this)">Success <span class="pill-cnt" id="pillCntApproved">0</span></button>
+                                <button type="button" class="filter-pill" data-filter="Blocked" onclick="setAuditFilter('Blocked', this)">Failed / Blocked <span class="pill-cnt" id="pillCntBlocked">0</span></button>
+                                <button type="button" class="filter-pill" data-filter="Held" onclick="setAuditFilter('Held', this)">Pending OTP <span class="pill-cnt" id="pillCntHeld">0</span></button>
+                                <button type="button" class="filter-pill" data-filter="Deposited" onclick="setAuditFilter('Deposited', this)">Deposits <span class="pill-cnt" id="pillCntDep">0</span></button>
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <div class="search-box-wrap">
+                                    <svg class="ico ico-sm"><use href="#ico-search"/></svg>
+                                    <input type="text" id="auditSearchInput" placeholder="Search..." oninput="resetAuditPageAndFilter()">
+                                </div>
+                                <select id="auditStatusFilter" class="hidden" onchange="resetAuditPageAndFilter()">
+                                    <option value="ALL">All</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Blocked">Blocked</option>
+                                    <option value="Held">Held</option>
+                                    <option value="Deposited">Deposited</option>
+                                </select>
+                                <button type="button" class="btn-outline" onclick="loadDashboard()">Refresh</button>
+                                <a href="/api/export_csv" class="btn-outline">Export CSV</a>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn ID</th>
+                                        <th>Recipient</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                        <th>Account</th>
+                                        <th>Score</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="txnTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-bar">
+                            <span id="auditPageInfo">0 records</span>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="btn-outline" id="auditPrevBtn" onclick="changeAuditPage(-1)">← Prev</button>
+                                <button type="button" class="btn-outline" id="auditNextBtn" onclick="changeAuditPage(1)">Next →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title"><span>Status Share</span></div>
+                            <div class="chart-box"><canvas id="statusPieChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Payment Modes</span></div>
+                            <div class="chart-box"><canvas id="modePieChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title"><span>Risk Timeline</span></div>
+                            <div class="chart-box"><canvas id="riskTrendChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Volume by Region</span></div>
+                            <div class="chart-box"><canvas id="regionBarChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    {% if role == 'admin' %}
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title"><span>CSV Batch Scan</span></div>
+                            <div class="upload-zone" onclick="document.getElementById('csvInput').click()">
+                                <div style="font-weight:600; color:#0F172A;">Upload CSV</div>
+                                <input type="file" id="csvInput" accept=".csv" class="hidden" onchange="runBatchScan(true)">
+                            </div>
+                            <div class="grid-3" style="margin-top:12px;">
+                                <div class="kpi-stat-card" style="padding:12px;"><div class="kpi-meta"><div class="kpi-label">Total</div><div class="kpi-val" style="font-size:20px;" id="batchTotal">-</div></div></div>
+                                <div class="kpi-stat-card" style="padding:12px; background:#ECFDF5;"><div class="kpi-meta"><div class="kpi-label">Safe</div><div class="kpi-val" style="font-size:20px; color:#02762D;" id="batchSafe">-</div></div></div>
+                                <div class="kpi-stat-card" style="padding:12px; background:#FEF2F2;"><div class="kpi-meta"><div class="kpi-label">Flagged</div><div class="kpi-val" style="font-size:20px; color:#DC2626;" id="batchFlagged">-</div></div></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title"><span>Model Reports</span></div>
+                            <div class="grid-3">
+                                <div class="graph-card" onclick="openGraphZoom('/graphs/training_results.png', 'Training Curves')">
+                                    <img src="/graphs/training_results.png" class="graph-img">
+                                    <div class="graph-title">Training</div>
+                                </div>
+                                <div class="graph-card" onclick="openGraphZoom('/graphs/confusion_matrix.png', 'Confusion Matrix')">
+                                    <img src="/graphs/confusion_matrix.png" class="graph-img">
+                                    <div class="graph-title">Confusion Matrix</div>
+                                </div>
+                                <div class="graph-card" onclick="openGraphZoom('/graphs/roc_curve.png', 'ROC Curve')">
+                                    <img src="/graphs/roc_curve.png" class="graph-img">
+                                    <div class="graph-title">ROC Curve</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="batchFlaggedCard" class="card hidden" style="margin-top:18px;">
+                        <div class="card-title"><span>Flagged CSV Rows</span></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Txn ID</th><th>Amount</th><th>Recipient</th><th>Time</th><th>Score</th><th>Status</th></tr></thead>
+                                <tbody id="batchTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- ================= ADMIN SETTINGS TAB ================= -->
+                {% if role == 'admin' %}
+                <div id="tab-config" class="hidden">
+                    <div style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:14px;">
+                        <button class="btn-outline" onclick="resetSettings()">Reset</button>
+                        <button class="btn-blue" style="width:auto; margin-top:0;" onclick="saveSettings()">Save</button>
+                    </div>
+                    <div id="configMsg" class="hidden" style="margin-bottom:12px;"></div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-title"><span>Policies</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13px;">
+                                <b>Threshold:</b><span class="badge-danger" id="cutoffBadge">-</span>
+                            </div>
+                            <input type="range" id="cfgCutoff" min="30" max="90" oninput="document.getElementById('cutoffBadge').innerText = this.value + '%'" style="margin-top:8px;">
+                            <div class="switch-row"><div><b>Auto-Freeze</b></div><label class="toggle"><input type="checkbox" id="cfgFreeze"><span class="slider"></span></label></div>
+                            <div class="switch-row"><div><b>OTP Check</b></div><label class="toggle"><input type="checkbox" id="cfgOtp"><span class="slider"></span></label></div>
+                            <div class="switch-row"><div><b>Heatmap</b></div><label class="toggle"><input type="checkbox" id="cfgGradcam"><span class="slider"></span></label></div>
+                            <div class="switch-row" style="border-bottom:none;"><div><b>Alert Logging</b></div><label class="toggle"><input type="checkbox" id="cfgAlerts"><span class="slider"></span></label></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title"><span>Assistant Provider</span></div>
+                            <label>Provider</label>
+                            <select id="cfgProvider">
+                                <option value="Local Free Copilot">Local Engine</option>
+                                <option value="Google Gemini Pro">Google Gemini</option>
+                                <option value="OpenAI GPT-4o-mini">OpenAI GPT-4o-mini</option>
+                            </select>
+                            <label>API Key</label>
+                            <input type="password" id="cfgApiKey" placeholder="Optional API key">
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentStatusModal" class="pay-modal-overlay hidden">
+        <div class="pay-modal-card">
+            <div id="modalIconWrap" class="tick-wrap success"></div>
+            <h2 id="modalTitle" style="font-size:19px; color:#0F172A; margin-bottom:4px;"></h2>
+            <div id="modalAmount" style="font-size:28px; font-weight:800; color:#02762D; margin:6px 0;"></div>
+            <p id="modalSub" style="font-size:12.5px; color:#64748B;"></p>
+            <div id="modalRiskBreakdown" class="risk-tags"></div>
+            <div id="modalMetaBox" class="modal-meta-box"></div>
+            <div style="display:flex; gap:8px;">
+                <button class="btn-outline" style="flex:1;" onclick="downloadReceipt()">Receipt</button>
+                <button class="btn-outline" style="flex:1;" onclick="openXaiFromModal()">Inspect</button>
+                <button class="btn-blue" style="flex:1; margin-top:0;" onclick="closePaymentModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1-CLICK AI INVESTIGATION REPORT MODAL -->
+    <div id="aiReportModal" class="pay-modal-overlay hidden" onclick="closeAiReportModal()">
+        <div class="ai-report-card" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:16px; color:#0F172A;">AI Investigation Report</h3>
+                <span id="aiReportVerdictBadge" class="badge-neutral">-</span>
+            </div>
+            <p id="aiReportSummary" style="font-size:12.5px; color:#334155; margin-bottom:10px;"></p>
+            <div id="aiReportMeta" class="modal-meta-box" style="margin:10px 0;"></div>
+            <b style="font-size:12.5px; color:#0F172A;">Findings</b>
+            <ul id="aiReportFindings" class="ai-findings-list"></ul>
+            <div id="aiReportRecommendation" class="sms-toast" style="margin-top:8px;"></div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+                <button type="button" class="btn-outline" style="flex:1;" onclick="printAiReport()">Print Report</button>
+                <button type="button" class="btn-blue" style="flex:1; margin-top:0;" onclick="closeAiReportModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAPH ZOOM MODAL -->
+    <div id="graphZoomModal" class="graph-zoom-overlay hidden" onclick="closeGraphZoom()">
+        <div class="graph-zoom-box" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <b id="zoomGraphTitle" style="font-size:14.5px;">Report</b>
+                <button type="button" class="btn-outline" onclick="closeGraphZoom()">✕</button>
+            </div>
+            <img id="zoomGraphImg" src="">
+        </div>
+    </div>
+
+    <!-- FLOATING ASSISTANT -->
+    <button type="button" class="bot-fab" onclick="toggleBotWidget()">
+        <span>Assistant</span>
+    </button>
+
+    <div id="botWidget" class="bot-popup hidden">
+        <div class="bot-header">
+            <div style="font-weight:700; font-size:13.5px;">{{ 'Admin AI Assistant' if role == 'admin' else 'Voice & AI Assistant' }}</div>
+            <button type="button" class="bot-close-btn" onclick="toggleBotWidget()">✕</button>
+        </div>
+        <div class="bot-messages" id="floatingBotMessages"></div>
+        <div class="bot-input-row" style="align-items:center;">
+            <button type="button" class="mic-btn" id="micBtnFloat" onclick="startVoiceInput('floatingBotInput', 'micBtnFloat', true)" title="Voice Input">
+                <svg class="ico ico-sm"><use href="#ico-mic"/></svg>
+            </button>
+            <input type="text" id="floatingBotInput" placeholder="{{ 'Ask about users, failed txns...' if role == 'admin' else 'Ask or say Send 5000 to...' }}" onkeypress="if(event.key==='Enter') sendFloatingBot()">
+            <button type="button" class="btn-blue" style="width:66px; margin-top:0; padding:8px 10px;" onclick="sendFloatingBot()">Send</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=17"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI | Secure Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}?v=3">
+</head>
+<body>
+    <div class="bg-circle-tr"></div>
+    <div class="bg-circle-bl"></div>
+    <div class="bg-ring-tl"></div>
+
+    <div class="login-card">
+        <!-- LEFT BRAND PANEL -->
+        <div class="brand-panel">
+            <div>
+                <div class="brand-top-row">
+                    <div class="brand-logo-wrap">
+                        <div class="brand-emblem">FS</div>
+                        <div class="brand-logo-text">
+                            <span class="brand-logo-name">FraudShield</span>
+                            <span class="brand-logo-sub">AI SECURITY</span>
+                        </div>
+                    </div>
+                    <span class="portal-badge">Authentication</span>
+                </div>
+
+                <div class="brand-body">
+                    <div class="brand-eyebrow">FraudShield AI</div>
+                    <h1 class="brand-title">
+                        Securing <span class="accent-orange">payments.</span><br>
+                        Protecting identity.
+                    </h1>
+                    <p class="brand-subtitle">
+                        A secure biometric payment workspace designed to verify identities, stop deepfake spoofing, and protect digital transactions in real time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="brand-bottom">
+                <div class="tricolor-bar">
+                    <span class="bar-orange"></span>
+                    <span class="bar-green"></span>
+                </div>
+                <p class="brand-tagline">Protecting digital transactions together.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="form-panel">
+            <div>
+                <div class="form-header">
+                    <div class="secure-eyebrow">Secure Access</div>
+                    <h2 class="welcome-title">Welcome back</h2>
+                    <p class="welcome-sub">Sign in to continue to your security portal.</p>
+                </div>
+
+                <div class="tab-switcher">
+                    <button type="button" class="tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+                    <button type="button" class="tab-btn" id="tabRegBtn" onclick="switchAuthTab('register')">Create Account</button>
+                </div>
+
+                <div id="authMsg" class="alert-msg"></div>
+
+                <!-- SIGN IN -->
+                <div id="loginFields">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <div class="input-wrap">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <input type="text" id="loginUser" class="form-input has-icon" placeholder="Enter username or email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrap">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <input type="password" id="loginPass" class="form-input has-icon" placeholder="Enter password" onkeypress="if(event.key==='Enter') submitLogin()">
+                        </div>
+                    </div>
+
+                    <div class="forgot-row">
+                        <a href="#" class="forgot-link" onclick="openForgotMode(event)">Forgot Password?</a>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="submitLogin()">
+                        <span>Sign In</span>
+                        <span>→</span>
+                    </button>
+
+                    <div class="demo-divider">QUICK DEMO ACCESS</div>
+                    <div class="demo-grid">
+                        <button type="button" class="demo-btn" onclick="fillDemo('venu', '1234')">
+                            <span class="dot-orange"></span> Demo User (venu)
+                        </button>
+                        <button type="button" class="demo-btn" onclick="fillDemo('admin', 'admin123')">
+                            <span class="dot-green"></span> Demo Admin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FORGOT PASSWORD -->
+                <div id="forgotFields" class="hidden">
+                    <div class="forgot-header">
+                        <span class="forgot-title">Reset Password via OTP</span>
+                        <a href="#" class="forgot-link" onclick="switchAuthTab('login'); return false;">← Back to Sign In</a>
+                    </div>
+                    <div class="form-group">
+                        <label>Registered Username or Email</label>
+                        <input type="text" id="forgotUserOrEmail" class="form-input" placeholder="e.g., kiran or kiran@gmail.com">
+                    </div>
+                    <button type="button" class="submit-btn" id="sendForgotOtpBtn" onclick="sendForgotOtp()">Send Reset OTP →</button>
+
+                    <div id="forgotOtpSection" class="hidden" style="margin-top:14px;">
+                        <div id="forgotOtpToast" class="alert-msg alert-info"></div>
+                        <div class="otp-meta-row">
+                            <span>Max 3 OTP Attempts</span>
+                            <span id="forgotOtpTimer">Expires in 2:00</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Enter 6-Digit Reset OTP</label>
+                            <input type="text" id="forgotOtpInput" class="form-input" maxlength="6" placeholder="Enter 6-digit OTP">
+                        </div>
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="forgotNewPass" class="form-input" placeholder="Min 6 chars" oninput="liveCheckResetPw()">
+                                <div class="hint-text" id="hintForgotPass"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="forgotConfirmPass" class="form-input" placeholder="Re-enter" oninput="liveCheckResetPw()">
+                                <div class="hint-text" id="hintForgotConfirm"></div>
+                            </div>
+                        </div>
+                        <button type="button" class="submit-btn" onclick="forgotResetPassword()">Verify OTP & Update Password →</button>
+                    </div>
+                </div>
+
+                <!-- CREATE ACCOUNT -->
+                <div id="registerFields" class="hidden">
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="regUser" class="form-input" placeholder="e.g., kiran_99">
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="text" id="regPhone" class="form-input" maxlength="10" placeholder="10-digit number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email ID</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="e.g., kiran@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password (min 6 characters)</label>
+                        <input type="password" id="regPass" class="form-input" placeholder="Create strong password">
+                    </div>
+
+                    <div id="regOtpSection" class="hidden">
+                        <div id="regOtpToast" class="alert-msg alert-info"></div>
+                        <div class="form-group">
+                            <label>Enter 6-Digit Verification OTP</label>
+                            <input type="text" id="regOtpInput" class="form-input" maxlength="6" placeholder="Enter 6-digit OTP">
+                        </div>
+                        <button type="button" class="submit-btn" onclick="verifyRegOtp()">Verify OTP & Create Account →</button>
+                    </div>
+
+                    <button type="button" class="submit-btn" id="sendRegOtpBtn" onclick="sendRegOtp()">Send Verification OTP →</button>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <span>FraudShield AI</span>
+                <span class="footer-dots">
+                    <span class="f-dot-orange"></span>
+                    <span class="f-dot-green"></span>
+                </span>
+                <span>Secure Portal</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}?v=3"></script>
+</body>
+</html>

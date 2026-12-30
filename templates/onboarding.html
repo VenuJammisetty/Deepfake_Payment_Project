@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Setup | FraudShield AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='onboarding.css') }}?v=3">
+</head>
+<body>
+    <div class="ob-container" id="onboardingWrapper" data-initial-step="{{ initial_step }}">
+        <div class="ob-topbar">
+            <div class="ob-brand">
+                <div class="ob-brand-icon">FS</div>
+                <div>
+                    <div class="brand-title">FraudShield AI</div>
+                    <div class="brand-sub">Account Verification</div>
+                </div>
+            </div>
+            <div class="ob-user-bar">
+                <span><b>{{ username }}</b></span>
+                <a href="/logout" class="ob-logout">Logout</a>
+            </div>
+        </div>
+
+        <div class="stepper">
+            <div class="step-pill {{ 'active' if initial_step == 1 else ('done' if initial_step > 1 else '') }}" id="ind1">
+                <span class="step-num">1</span><span>KYC & PIN</span>
+            </div>
+            <div class="step-pill {{ 'active' if initial_step == 2 else ('done' if initial_step > 2 else '') }}" id="ind2">
+                <span class="step-num">2</span><span>Face Verification</span>
+            </div>
+            <div class="step-pill {{ 'active' if initial_step == 3 else '' }}" id="ind3">
+                <span class="step-num">3</span><span>Bank & OTP</span>
+            </div>
+        </div>
+
+        <div class="ob-card">
+            <div id="obAlert" class="alert-box hidden"></div>
+
+            <!-- STEP 1 -->
+            <div id="step1Card" class="{{ '' if initial_step == 1 else 'hidden' }}">
+                <h2 class="ob-title">Step 1: Identity & PIN</h2>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="kycFullName" class="form-input" placeholder="Full legal name" oninput="liveCheckName()">
+                        <div class="field-hint" id="hintName"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="kycDob" class="form-input" onchange="liveCheckDob()" oninput="liveCheckDob()">
+                        <div class="field-hint" id="hintDob"></div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>PAN Number</label>
+                        <input type="text" id="kycPan" class="form-input" maxlength="10" placeholder="PAN Number" style="text-transform:uppercase;" oninput="liveCheckPan()">
+                        <div class="field-hint" id="hintPan"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>City / State</label>
+                        <input type="text" id="kycCity" class="form-input" placeholder="City, State" oninput="liveCheckCity()">
+                        <div class="field-hint" id="hintCity"></div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>4-Digit Security PIN</label>
+                        <input type="password" id="kycPin" class="form-input" maxlength="4" placeholder="Enter 4-digit PIN" oninput="liveCheckPin()">
+                        <div class="field-hint" id="hintPin"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Security PIN</label>
+                        <input type="password" id="kycConfirmPin" class="form-input" maxlength="4" placeholder="Re-enter PIN" oninput="liveCheckPin()">
+                        <div class="field-hint" id="hintConfirmPin"></div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="submitStep1()">Continue →</button>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="step2Card" class="{{ '' if initial_step == 2 else 'hidden' }}">
+                <h2 class="ob-title">Step 2: Face Verification</h2>
+
+                <div class="sub-tabs">
+                    <button type="button" class="btn-secondary active" id="obBtnUpload" onclick="setObCaptureMode('upload')">Upload Photo</button>
+                    <button type="button" class="btn-secondary" id="obBtnCam" onclick="setObCaptureMode('webcam')">Live Camera</button>
+                </div>
+
+                <div id="obUploadBox">
+                    <div class="upload-zone" onclick="document.getElementById('obFaceFile').click()">
+                        <div style="font-weight:600; color:#0F172A;">Select Face Photo</div>
+                        <div style="font-size:12px; color:#64748B; margin-top:4px;">JPG or PNG format</div>
+                        <input type="file" id="obFaceFile" accept="image/*" class="hidden" onchange="previewObFace(event)">
+                    </div>
+                </div>
+
+                <div id="obWebcamBox" class="hidden" style="text-align:center;">
+                    <video id="obWebcamVideo" autoplay playsinline style="width:100%; max-height:220px; border-radius:10px; background:#0F172A;"></video>
+                    <canvas id="obWebcamCanvas" class="hidden"></canvas>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button type="button" class="btn-secondary" style="flex:1;" onclick="startObCam()">Start Camera</button>
+                        <button type="button" class="btn-secondary" style="flex:1;" onclick="captureObCam()">Capture</button>
+                    </div>
+                </div>
+
+                <div id="obPreviewWrap" class="hidden" style="text-align:center;">
+                    <div class="scan-wrap">
+                        <img id="obFacePreview" class="preview-img">
+                        <div id="obScanLine" class="scan-line hidden"></div>
+                    </div>
+                    <div class="live-checks" id="obLiveChecks">
+                        <span id="chkFace">Photo Ready</span>
+                        <span id="chkGan">Verification Pending</span>
+                        <span id="chkEmbed">Enrollment Pending</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" id="obStep2Btn" onclick="submitStep2()">Verify & Continue →</button>
+            </div>
+
+            <!-- STEP 3 -->
+            <div id="step3Card" class="{{ '' if initial_step == 3 else 'hidden' }}">
+                <h2 class="ob-title">Step 3: Link Bank Account</h2>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>IFSC Code</label>
+                        <input type="text" id="obIfsc" class="form-input" maxlength="11" placeholder="Enter IFSC Code" style="text-transform:uppercase;" oninput="liveCheckIfsc()">
+                        <div class="field-hint" id="hintIfsc"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bank Name</label>
+                        <select id="obBankName" class="form-input">
+                            <option value="">Select Bank</option>
+                            <option value="HDFC Bank">HDFC Bank</option>
+                            <option value="State Bank of India">State Bank of India</option>
+                            <option value="ICICI Bank">ICICI Bank</option>
+                            <option value="Axis Bank">Axis Bank</option>
+                            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                            <option value="Union Bank of India">Union Bank of India</option>
+                            <option value="Bank of Baroda">Bank of Baroda</option>
+                            <option value="Canara Bank">Canara Bank</option>
+                            <option value="Punjab National Bank">Punjab National Bank</option>
+                        </select>
+                        <div class="field-hint hint-info" id="hintBankSelect"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Holder Name</label>
+                    <input type="text" id="obHolderName" class="form-input" placeholder="Account holder name" oninput="liveCheckHolder()">
+                    <div class="field-hint" id="hintHolder"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" id="obAccNo" class="form-input" maxlength="18" placeholder="9-18 digits" oninput="liveCheckAcc()">
+                        <div class="field-hint" id="hintAcc"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Account Number</label>
+                        <input type="password" id="obConfirmAccNo" class="form-input" maxlength="18" placeholder="Re-enter account no" oninput="liveCheckAcc()">
+                        <div class="field-hint" id="hintConfirmAcc"></div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" id="obSendOtpBtn" onclick="sendOnboardBankOtp()">Send Bank OTP</button>
+
+                <div id="obOtpPanel" class="otp-panel hidden">
+                    <div id="obOtpToast" class="alert-info" style="margin-top:0;"></div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:#C2410C; font-weight:600; margin-bottom:8px;">
+                        <span>Enter 6-Digit OTP</span>
+                        <span id="obOtpTimer">0:60</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="obOtpInput" class="form-input" maxlength="6" placeholder="6-digit OTP">
+                    </div>
+                    <button type="button" class="btn-primary" id="obVerifyBtn" onclick="verifyOnboardBankOtp()">Verify & Finish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/onboarding.js') }}?v=3"></script>
+</body>
+</html>
